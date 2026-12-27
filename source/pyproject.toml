@@ -1,0 +1,36 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kairos-supervisor"
+version = "1.0.0"
+description = "KAIROS: Kernel-Isolated Asynchronous Resiliency & Orchestration Sentinel — independent process supervisor with heartbeat livelock detection, crash-loop backoff, and durable operational state. Copyright © 2026 Devin B. Royal. All Rights Reserved."
+requires-python = ">=3.12"
+license = { text = "Proprietary — Copyright © 2026 Devin B. Royal. All Rights Reserved." }
+authors = [{ name = "Devin B. Royal" }]
+# Standard-library only at runtime; no third-party runtime deps.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+kairos          = "kairos_supervisor:main"
+kairos-status   = "kairos_status:main"
+
+[tool.setuptools.packages.find]
+# The supervisor is a flat directory of .py files, not a src-layout package.
+where = ["."]
+include = ["kairos_supervisor", "kairos_status", "durable_state"]
+namespaces = false
+
+[tool.pytest.ini_options]
+# pythonpath adds the KAIROS root so durable_state, kairos_supervisor,
+# and kairos_status are importable without any sys.path manipulation.
+pythonpath = ["."]
+testpaths  = ["tests"]
+addopts    = "-q -W ignore -p no:cacheprovider"
+
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

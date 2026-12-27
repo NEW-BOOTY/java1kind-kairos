@@ -1,0 +1,15 @@
+{
+  "slug": "kairos",
+  "host": "kairos.java1kind.xyz",
+  "url": "https://kairos.java1kind.xyz/",
+  "worker": "j1k-kairos",
+  "d1_name": "j1k-ai-bridge",
+  "d1_id": "58d33597-3961-4ebb-9952-b5b03ff490b4",
+  "dedicated_d1": false,
+  "table_prefix": "kairos_",
+  "note": "Account D1 10-database limit already reached 2026-12-12; kairos_-prefixed tables in shared program D1.",
+  "route_id": "b39389a2a1d2400aa4fc4af70bd64cba",
+  "pattern": "kairos.java1kind.xyz/*",
+  "dns_id": "bd58ec2cc6bcb649002cba2f3979b1b6",
+  "dns_type": "AAAA"
+}
